@@ -2,6 +2,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const app = express();
+const dotenv = require('dotenv');
+dotenv.config();
+const authRoutes = require("./routes/auth");
 
 app.use(express.json()); // щоб парсити JSON в запитах
 app.use(express.urlencoded({ extended: true }));
@@ -10,14 +13,15 @@ app.use(express.static(path.join(__dirname, '../public')));
 async function connectDB() {
     try {
         await mongoose.connect(
-            'mongodb+srv://erv:GMdc4ZtijM5Qu3SU@cluster0.9t7xtny.mongodb.net'
-        );
+            process.env.mongourl        );
         console.log(' MongoDB підключено');
     } catch (err) {
         console.error('Помилка підключення:', err);
     }
 }
 connectDB();
+
+app.use("/", authRoutes);
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, "../public", "index.html"));})

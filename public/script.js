@@ -12,3 +12,26 @@ window.addEventListener("load", function () {
         document.body.classList.add("dark");
     };
 });
+
+let regform = document.getElementById("register");
+if (regform) {
+    regform.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        const res = await fetch('/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        console.log(result);
+        let messageDiv = document.getElementById("messageDiv");
+        messageDiv.textContent = result.message;
+        if (res.ok) {
+            messageDiv.style.color = 'green';
+            // setTimeout(() => { window.location.href = '/login.html'; }, 2000);
+        } else {
+            messageDiv.style.color = 'red';
+        }
+    })
+}

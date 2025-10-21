@@ -22,3 +22,34 @@ body.dark #themeBtn{
     border: none;
     background-color: rgb(1, 52, 11);
 }
+nav{
+    margin-left: 400px;
+    font-size: 30px;
+    font-weight: bold;
+}
+a:hover{
+    color: rgb(2, 54, 10);
+}
+
+h1{
+    display: flex;
+    justify-content: center;
+}
+p{
+    display: flex;
+    justify-content: center;
+}
+form{
+    display: flex;
+    justify-content: center;
+}
+input{
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(4, 51, 10);
+    color: rgb(227, 255, 218);
+}
+#logout{
+    display: flex;
+    justify-content: center;
+}

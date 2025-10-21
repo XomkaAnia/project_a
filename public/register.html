@@ -8,13 +8,29 @@
 </head>
 <body>
     <nav>
-        <a href="/">main</a>
-        <a href="/login.html">log in</a>
-        <a href="/register.html">register</a>
-        <a href="/secret.html">secret</a>
-        <button id="themeBtn">🌓</button>
+        <a href="/"> /main/ </a>
+        <a href="/login.html"> /log in/ 
+        </a>
+        <a href="/register.html"> /register/ 
+        </a>
+        <a href="/secret.html"> /secret/ 
+        </a>
+        <button id="themeBtn"> /🌓/ 
+        </button>
     </nav>
-    <h1>Register</h1>
+    <h1>MAKE AN ACCOUNT HERE</h1>
+    <p id="messageDiv"></p>
+    <form id="register">
+        <input type="text" name="username" placeholder="username" required />
+        <input
+            type="password"
+            name="password"
+            placeholder="password"
+            required
+        />
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Log in</a></p>
     <script src="script.js"></script>
 </body>
 </html>
