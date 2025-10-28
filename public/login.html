@@ -20,7 +20,7 @@
     </nav>
     <h1>LOG IN</h1>
     <p>log in here</p>
-    <form action="/login" method="POST">
+    <form id="login"  method="POST">
         <input class="username" type="text" name="username" placeholder="username" required />
         <input
             type="password"
@@ -30,6 +30,7 @@
         />
         <button type="submit">log in</button>
     </form>
+    <div id="messageDiv"></div>
     <p>Don't have an account? <a href="/register">/register/</a></p>
     <script src="script.js"></script>
 </body>

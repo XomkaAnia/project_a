@@ -10,6 +10,9 @@ routes.get('/register', (req, res) => {
     res.sendFile(path.join(__dirname, "..", "..", "public", "register.html"));
 });
 
+routes.get('/login', (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "..", "public", "login.html"));
+});
 
 // Обробка реєстрації
 routes.post('/register', async (req, res) => {
@@ -26,5 +29,23 @@ routes.post('/register', async (req, res) => {
     await newUser.save();
     return res.status(201).json({message: "user created"});
 });
+
+routes.post('/login', async (req, res) => {
+    const { username, password } = req.body;
+    const user = await Users.findOne({ username });
+    if (!user) {
+        return res.status(404).json({ message: 'user not found' });
+    }
+    // Порівнюємо введений пароль з хешем
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) return res.status(409).json({ message: "Incorrect password" });
+    res.status(200).json({ message: "Succesful log in" });
+});
+
+//routes.get('/logout', (req, res) => {
+//    req.session.destroy(() => {
+//        res.redirect('/');
+//    });
+//});
 
 module.exports = routes;

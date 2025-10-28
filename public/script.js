@@ -35,3 +35,37 @@ if (regform) {
         }
     })
 }
+
+let logform = document.getElementById("login");
+if (logform) {
+    logform.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        const res = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        console.log(result);
+        let messageDiv = document.getElementById("messageDiv");
+        messageDiv.textContent = result.message;
+        if (res.ok) {
+            localStorage.setItem('loggedin', true);
+            window.location.href = '/secret.html';
+            // setTimeout(() => { window.location.href = '/login.html'; }, 2000);
+        } else {
+            messageDiv.style.color = 'red';
+        }
+    })
+}
+
+let logout = document.getElementById("logout");
+if (logout){
+    logout.addEventListener('click', function() {
+        localStorage.removeItem('loggedin');
+        window.location.href = '/';
+    })
+}
+    
+
