@@ -48,13 +48,12 @@ if (logform) {
             credentials: 'include'
         });
         const result = await res.json();
-        console.log(result);
+        console.log(res.ok);
         let messageDiv = document.getElementById("messageDiv");
         messageDiv.textContent = result.message;
         if (res.ok) {
-            localStorage.setItem('loggedin', true);
             window.location.href = '/secret.html';
-            // setTimeout(() => { window.location.href = '/login.html'; }, 2000);
+            setTimeout(() => { window.location.href = '/login.html'; }, 2000);
         } else {
             messageDiv.style.color = 'red';
         }

@@ -53,10 +53,10 @@ app.get('/', (req, res) => {
 })
 
 app.get('/secret', (req, res) => {
-    if (!req.session.userId) {
-        res.status(401).json({ error: 'log in needed' });
-    } else {
+    if (req.session.userId) {
         res.sendFile(path.join(__dirname, "../public", "secret.html"));
+    } else {
+        res.status(401).json({ error: 'log in needed' });
     }
 })
 

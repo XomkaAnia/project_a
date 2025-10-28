@@ -7,10 +7,16 @@ const bcrypt = require("bcrypt");
 
 
 routes.get('/register', (req, res) => {
+    if (req.session.userId) {
+        return res.redirect('/secret');
+    }
     res.sendFile(path.join(__dirname, "..", "..", "public", "register.html"));
 });
 
 routes.get('/login', (req, res) => {
+    if (req.session.userId) {
+        return res.redirect('/secret');
+    }
     res.sendFile(path.join(__dirname, "..", "..", "public", "login.html"));
 });
 
@@ -78,7 +84,7 @@ routes.get('/me', async (req, res) => {
             return res.status(401).json({ error: 'Необхідна авторизація' });
         }
         // Отримуємо повні дані користувача з бази
-        const user = await User.findById(req.session.userId).select(
+        const user = await Users.findById(req.session.userId).select(
             '-password'
         );
         if (!user) {
