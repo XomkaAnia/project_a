@@ -44,7 +44,8 @@ if (logform) {
         const res = await fetch('/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
+            credentials: 'include'
         });
         const result = await res.json();
         console.log(result);
@@ -61,11 +62,23 @@ if (logform) {
 }
 
 let logout = document.getElementById("logout");
-if (logout){
-    logout.addEventListener('click', function() {
-        localStorage.removeItem('loggedin');
-        window.location.href = '/';
-    })
+if (logout) {
+    logout.addEventListener('click', async function () {
+        try {
+            const response = await fetch('/logout', {
+                method: 'POST',
+                credentials: 'include',
+            });
+            if (response.ok) {
+                window.location.href = '/';
+            } else {
+                alert('log out error');
+            }
+        } catch {
+            alert('log out error');
+        }
+    }
+    )
 }
-    
+
 
